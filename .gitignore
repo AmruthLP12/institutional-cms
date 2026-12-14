@@ -55,3 +55,6 @@ htmlcov/
 # Backup
 *.bak
 *.orig
+
+# Local AI agent skill packs
+.agents/

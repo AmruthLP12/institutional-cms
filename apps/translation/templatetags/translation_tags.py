@@ -3,7 +3,6 @@ apps/translation/templatetags/translation_tags.py — Template tags for language
 """
 
 from django import template
-from django.utils.translation import get_language
 from wagtail.models import Locale, Page
 
 register = template.Library()

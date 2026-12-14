@@ -7,7 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased] - 2026-10-31
+## [Unreleased] - 2026-12-14
+
+### Changed
+- **Theme redesign**: replaced the five similar palettes with three distinct themes (`ink-vermilion` default, `forest-brass`, `midnight` dark). Colours now live only in `apps/site_settings/themes.py`; run `python manage.py build_theme_css` to regenerate `theme/static_src/src/themes.generated.css`. Badge and feedback tints are derived with `color-mix()`.
+- Bundled Inter and Fraunces variable fonts in `static/fonts/` (previously named but never shipped).
+- New header (two rows, solid nav band) and split-layout hero with an accessible carousel (pause/play, reduced-motion aware).
+- Footer, cards, quick links and 404/500 pages restyled; large rounded corners replaced with square-edged components.
+- Added migration `site_settings.0009_three_themes`. Sites on a removed theme fall back to `ink-vermilion`.
+
+### Added
+- Staff toolbar on public pages (Edit page, + Add child page, Admin) driven by Wagtail page permissions.
+
+### Fixed
+- `setup_groups` now grants `wagtailadmin.access_admin` to staff groups (re-run it on existing databases).
+- Form inputs rendered without borders because DaisyUI shape tokens were undefined with themes disabled.
+- HTMX loading indicators no longer reserve blank space.
+- Footer link-group grid used a dynamically built Tailwind class that was never generated.
+- Person profile contact details and 404/500 numerals were invisible against the new backgrounds.
+- `test_meta_tags_and_robots` no longer depends on template line breaks.
+
+## [Previous] - 2026-10-31
 
 ### Added
 - **Institutional Design Themes & Admin-Managed Dynamic Theme Selection**:

@@ -3,6 +3,7 @@ Nakashara CMS — URL Configuration
 """
 
 from django.conf import settings
+from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
@@ -36,7 +37,6 @@ urlpatterns = [
     path("test-500/", custom_500, name="test_500"),
 ]
 
-from django.conf.urls.i18n import i18n_patterns
 
 # Development-only additions (media files)
 if settings.DEBUG:

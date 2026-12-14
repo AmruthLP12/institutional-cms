@@ -6,6 +6,7 @@ import json
 import logging
 import urllib.parse
 import urllib.request
+
 from django.conf import settings
 
 from apps.translation.providers.base import BaseTranslationProvider

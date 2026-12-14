@@ -9,5 +9,5 @@
 | [legal-pages.md](legal-pages.md) | CMS-managed legal/policy content |
 | [theming.md](theming.md) | Theme architecture and developer guide |
 | [prod.md](prod.md) | Setup, production and operations |
-| [CHANGELOG.md](CHANGELOG.md) | Release history |
+| [CHANGELOG.md](../CHANGELOG.md) | Release history |
 | [project-generation-prompt.md](project-generation-prompt.md) | Master project-generation prompt |

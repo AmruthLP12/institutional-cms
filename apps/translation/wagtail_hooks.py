@@ -5,15 +5,12 @@ apps/translation/wagtail_hooks.py — Wagtail admin hooks for translation workfl
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import path, reverse
-from django.utils.html import format_html
-from django.utils.translation import gettext_lazy as _
 from wagtail import hooks
 from wagtail.admin import messages
 from wagtail.admin.widgets.button import ListingButton
 from wagtail.models import Locale, Page
 
 from apps.translation.engine import TranslationEngine
-from apps.translation.models import TranslationRecord, TranslationWorkflowStatus
 
 
 @hooks.register("register_page_listing_more_buttons")

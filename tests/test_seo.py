@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from apps.content.models import StandardPage
@@ -17,11 +19,12 @@ class TestSEO:
         response = client.get("/admissions/")
         assert response.status_code == 200
         content = response.content.decode()
-        assert (
-            'name="description" content="Guide to graduate and doctoral admissions at Nakashara."'
-            in content
+        # tolerate template line breaks between attributes
+        assert re.search(
+            r'name="description"\s+content="Guide to graduate and doctoral admissions at Nakashara\."',
+            content,
         )
-        assert 'name="robots" content="index, follow"' in content
+        assert re.search(r'name="robots"\s+content="index, follow"', content)
 
     def test_robots_txt(self, client):
         response = client.get("/robots.txt")

@@ -1,8 +1,8 @@
 import datetime
+
 import pytest
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
-from django.http import Http404
 from django.test import Client, RequestFactory
 from django.utils import timezone
 from wagtail.models import Site
@@ -12,7 +12,6 @@ from apps.core.models import VisibilityStatus
 from apps.departments.models import DepartmentPage
 from apps.documents.models import DocumentPage, TenderPage
 from apps.events.models import EventPage
-from apps.home.models import HomePage
 from apps.legal.models import LegalPage
 from apps.news.models import NewsPage
 from apps.people.models import PersonPage
@@ -269,7 +268,6 @@ class TestContentVisibilityAndScheduling:
 
     def test_search_view_excludes_hidden_content(self, client: Client, home_page):
         """13: Search endpoint does not return inactive, scheduled, or expired content."""
-        now = timezone.now()
         doc_visible = DocumentPage(
             title="Quantum Research Report",
             slug="quantum-vis",

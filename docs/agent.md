@@ -245,7 +245,7 @@ Use `select_related()` and `prefetch_related()` after identifying actual query p
 
 Every meaningful change must update:
 
-`docs/CHANGELOG.md`
+`CHANGELOG.md` (repository root)
 
 Format:
 

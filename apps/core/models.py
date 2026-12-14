@@ -10,7 +10,6 @@ from wagtail.admin.panels import FieldPanel, FieldRowPanel, MultiFieldPanel
 from wagtail.models import Page, PageManager, PageQuerySet
 from wagtail.search import index
 
-
 # ---------------------------------------------------------------------------
 # Scheduled Visibility QuerySets & Mixins
 # ---------------------------------------------------------------------------
@@ -129,13 +128,16 @@ class ScheduledVisibilityModel(models.Model):
 
     def clean(self):
         super().clean()
-        if self.display_start and self.display_end:
-            if self.display_end <= self.display_start:
-                raise ValidationError(
-                    {
-                        "display_end": "Display end date & time must be strictly later than display start date & time."
-                    }
-                )
+        if (
+            self.display_start
+            and self.display_end
+            and self.display_end <= self.display_start
+        ):
+            raise ValidationError(
+                {
+                    "display_end": "Display end date & time must be strictly later than display start date & time."
+                }
+            )
 
     @property
     def is_currently_visible(self) -> bool:
@@ -145,9 +147,7 @@ class ScheduledVisibilityModel(models.Model):
         now = timezone.now()
         if self.display_start and self.display_start > now:
             return False
-        if self.display_end and self.display_end <= now:
-            return False
-        return True
+        return not (self.display_end and self.display_end <= now)
 
     @property
     def visibility_status(self) -> str:

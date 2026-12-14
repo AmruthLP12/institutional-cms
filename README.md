@@ -20,15 +20,16 @@ The Nakashara CMS is an institutional content portal designed for research insti
 
 | Component | Technology | Version | Notes |
 |---|---|---|---|
-| **Language** | Python | 3.14.3 | Managed via `uv` |
+| **Language** | Python | 3.13 | Managed via `uv` |
 | **Framework** | Django | 6.1.1 | LTS release |
 | **CMS Engine** | Wagtail | 8.0 | Headless-ready Wagtail |
 | **Package Manager** | uv | >= 0.10 | Modern fast Python package manager |
 | **CSS System** | Tailwind CSS + DaisyUI | Tailwind v4.3, DaisyUI v5.7 | Compiled via npm in `theme/` |
 | **Interactivity** | HTMX & Alpine.js | HTMX 2.0.4, Alpine 3.14.8 | Fully bundled as local static files |
+| **Fonts** | Inter + Fraunces | Variable woff2 | Self-hosted in `static/fonts/` |
 | **Database** | PostgreSQL / SQLite | Psycopg 3.3.6 | SQLite for dev/test; Postgres for prod |
 | **Static Handling** | WhiteNoise | 6.12.0 | Cache-busted compressed static files |
-| **Testing** | pytest + pytest-django | pytest 9.1 | 21 automated tests, 100% passing |
+| **Testing** | pytest + pytest-django | pytest 9.1 | 68 automated tests, 100% passing |
 | **Linter / Formatter**| Ruff | 0.16.9 | Clean PEP 8 compliance |
 
 ---
@@ -36,7 +37,7 @@ The Nakashara CMS is an institutional content portal designed for research insti
 ## 🚀 Quick Start Guide
 
 ### 1. Prerequisites
-- Python 3.14 (or let `uv` download and manage it)
+- Python 3.13 (or let `uv` download and manage it)
 - Node.js (v20+ or v24+) and npm (for compiling Tailwind CSS)
 - `uv` installed (`curl -LsSf https://astral.sh/uv/install.sh | sh`)
 
