@@ -8,6 +8,7 @@ Supports:
 
 import datetime
 
+from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 from wagtail.models import Page, Site
@@ -59,6 +60,11 @@ class Command(BaseCommand):
         )
         parser.add_argument(
             "--navigation", action="store_true", help="Seed navigation menus only"
+        )
+        parser.add_argument(
+            "--languages",
+            action="store_true",
+            help="Also create Hindi/Kannada locales with unpublished draft translations",
         )
 
     def handle(self, *args, **options):
@@ -731,6 +737,9 @@ class Command(BaseCommand):
                 FooterLink.objects.create(
                     group=grp_legal, label="Contact & Grievances", page=cnt_idx, order=1
                 )
+
+        if options.get("languages"):
+            call_command("setup_languages")
 
         self.stdout.write(
             self.style.SUCCESS(

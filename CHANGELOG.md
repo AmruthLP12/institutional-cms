@@ -17,12 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added migration `site_settings.0009_three_themes`. Sites on a removed theme fall back to `ink-vermilion`.
 
 ### Added
+- `manage.py setup_languages` (also `seed_cms --languages`): creates Hindi/Kannada locales and unpublished draft translations of every page. Idempotent; never overwrites existing translations.
 - `templates/includes/icon.html`: shared outline icons (mail, pin, phone, chevron-right, clock, external); replaces 21 copy-pasted inline SVGs.
 - GitHub Actions CI (`.github/workflows/ci.yml`): ruff, theme CSS freshness, Tailwind build, pytest.
 - Content images (cards, heroes, profiles) are served as WebP via Wagtail's `format-webp`; OG images and logos are unchanged.
 - Staff toolbar on public pages (Edit page, + Add child page, Admin) driven by Wagtail page permissions.
 
 ### Fixed
+- Languages could not be added: `wagtail.locales` was not installed, so there was no Settings → Locales screen. It is now enabled, and `LANGUAGES` offers 11 Indian languages (hi, kn, ta, te, ml, mr, bn, pa, ur, ne plus en). The language switcher shows native names and RTL flags from Django.
 - `setup_groups` now grants `wagtailadmin.access_admin` to staff groups (re-run it on existing databases).
 - Form inputs rendered without borders because DaisyUI shape tokens were undefined with themes disabled.
 - HTMX loading indicators no longer reserve blank space.

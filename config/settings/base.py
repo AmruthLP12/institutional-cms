@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "wagtail.contrib.search_promotions",
     "wagtail.contrib.settings",
     "wagtail.contrib.simple_translation",
+    "wagtail.locales",
     "wagtail.contrib.table_block",
     "wagtail.embeds",
     "wagtail.sites",
@@ -166,10 +167,20 @@ USE_I18N = True
 USE_TZ = True
 
 WAGTAIL_I18N_ENABLED = True
+# Languages an editor may enable under Settings -> Locales. Only codes known to
+# Django (django.conf.locale.LANG_INFO) work here; add more to this list as needed.
 WAGTAIL_CONTENT_LANGUAGES = LANGUAGES = [
     ("en", "English"),
-    ("kn", "Kannada (ಕನ್ನಡ)"),
     ("hi", "Hindi (हिन्दी)"),
+    ("kn", "Kannada (ಕನ್ನಡ)"),
+    ("ta", "Tamil (தமிழ்)"),
+    ("te", "Telugu (తెలుగు)"),
+    ("ml", "Malayalam (മലയാളം)"),
+    ("mr", "Marathi (मराठी)"),
+    ("bn", "Bengali (বাংলা)"),
+    ("pa", "Punjabi (ਪੰਜਾਬੀ)"),
+    ("ur", "Urdu (اردو)"),
+    ("ne", "Nepali (नेपाली)"),
 ]
 
 # Translation provider settings

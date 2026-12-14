@@ -3,6 +3,7 @@ apps/translation/templatetags/translation_tags.py — Template tags for language
 """
 
 from django import template
+from django.utils.translation import get_language_info
 from wagtail.models import Locale, Page
 
 register = template.Library()
@@ -30,18 +31,17 @@ def get_site_languages(context):
     # Fallback to DB Locales
     locales = Locale.objects.all()
     results = []
-    names = {
-        "en": "English",
-        "kn": "ಕನ್ನಡ",
-        "hi": "हिन्दी",
-    }
     for loc in locales:
+        try:
+            info = get_language_info(loc.language_code)
+        except KeyError:
+            info = {"name_local": loc.get_display_name(), "bidi": False}
         results.append(
             {
                 "code": loc.language_code,
-                "name": names.get(loc.language_code, loc.get_display_name()),
+                "name": info["name_local"],
                 "is_default": loc.language_code == "en",
-                "is_rtl": False,
+                "is_rtl": info["bidi"],
             }
         )
     return results

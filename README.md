@@ -92,7 +92,14 @@ uv run python manage.py seed_cms --navigation
 
 # Or seed all sections at once:
 uv run python manage.py seed_cms
+
+# Optional: add Hindi + Kannada locales with unpublished draft translations
+uv run python manage.py seed_cms --languages
+# (or on its own: setup_languages --languages hi,kn,ta --provider mock|google)
 ```
+Draft translations are never published automatically. An editor reviews each one in the
+admin and publishes it; until then the language link for that page shows "not found".
+Re-running the command never overwrites pages that already have a translation.
 
 ### 7. Create Superuser and Start Development Server
 ```bash

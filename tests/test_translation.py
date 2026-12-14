@@ -102,3 +102,39 @@ class TestMultilingualSystem:
         urls = home_page.get_hreflang_urls()
         assert "en" in urls
         assert len(urls) >= 1
+
+
+@pytest.mark.django_db
+def test_added_locale_appears_in_language_switcher():
+    from django.apps import apps
+    from wagtail.models import Locale
+
+    from apps.translation.templatetags.translation_tags import get_site_languages
+
+    assert apps.is_installed("wagtail.locales")  # provides Settings -> Locales
+    Locale.objects.get_or_create(language_code="ta")
+    langs = {lang["code"]: lang for lang in get_site_languages({})}
+    assert langs["ta"]["name"] == "தமிழ்"
+    Locale.objects.get_or_create(language_code="ur")
+    assert {lang["code"]: lang for lang in get_site_languages({})}["ur"]["is_rtl"]
+
+
+@pytest.mark.django_db
+def test_setup_languages_creates_unpublished_drafts_and_is_idempotent(home_page):
+    from django.core.management import call_command
+    from wagtail.models import Locale, Page
+
+    call_command("setup_languages", languages="hi")
+    assert Locale.objects.filter(language_code="hi").exists()
+    drafts = Page.objects.filter(locale__language_code="hi")
+    assert drafts.exists()
+    assert not drafts.filter(live=True).exists()  # editors must review and publish
+
+    # Edit a draft, re-run: the edit must survive
+    draft = drafts.first()
+    draft.title = "Reviewed title"
+    draft.save()
+    call_command("setup_languages", languages="hi")
+    draft.refresh_from_db()
+    assert draft.title == "Reviewed title"
+    assert Page.objects.filter(locale__language_code="hi").count() == drafts.count()
