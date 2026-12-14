@@ -17,7 +17,7 @@
   {% if image %}
     <div class="lg:col-span-5 relative hidden lg:block">
       <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-accent" aria-hidden="true"></div>
-      {% image image fill-720x860 as hero_img %}
+      {% image image fill-720x860 format-webp as hero_img %}
       <img src="{{ hero_img.url }}" alt="" class="relative w-full aspect-[5/6] object-cover"
            {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} />
     </div>

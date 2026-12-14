@@ -120,7 +120,7 @@
           {% for item in featured_news %}
             <article class="bg-base-100 border border-base-300 rounded-md overflow-hidden shadow-xs hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col">
               {% if item.featured_image %}
-                {% image item.featured_image fill-600x380 as news_thumb %}
+                {% image item.featured_image fill-600x380 format-webp as news_thumb %}
                 <img src="{{ news_thumb.url }}" alt="{{ item.headline }}" class="w-full h-44 object-cover" loading="lazy" />
               {% else %}
                 <div class="w-full h-44 bg-base-200 flex items-center justify-center text-primary font-serif font-bold text-2xl">

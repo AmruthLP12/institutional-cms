@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added migration `site_settings.0009_three_themes`. Sites on a removed theme fall back to `ink-vermilion`.
 
 ### Added
+- GitHub Actions CI (`.github/workflows/ci.yml`): ruff, theme CSS freshness, Tailwind build, pytest.
+- Content images (cards, heroes, profiles) are served as WebP via Wagtail's `format-webp`; OG images and logos are unchanged.
 - Staff toolbar on public pages (Edit page, + Add child page, Admin) driven by Wagtail page permissions.
 
 ### Fixed

@@ -9,7 +9,7 @@
           {# Event image #}
           {% if event.event_image %}
             <figure class="aspect-video overflow-hidden">
-              {% image event.event_image fill-640x360 as img %}
+              {% image event.event_image fill-640x360 format-webp as img %}
               <img src="{{ img.url }}"
                    width="{{ img.width }}"
                    height="{{ img.height }}"

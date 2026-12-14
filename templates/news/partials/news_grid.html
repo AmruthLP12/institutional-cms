@@ -43,7 +43,7 @@
         {# Featured image #}
         {% if post.featured_image %}
         <figure class="aspect-video overflow-hidden rounded-t-md">
-          {% image post.featured_image fill-600x338 as card_img %}
+          {% image post.featured_image fill-600x338 format-webp as card_img %}
           <a href="{{ post.url }}" tabindex="-1" aria-hidden="true" class="block h-full">
             <img
               src="{{ card_img.url }}"
