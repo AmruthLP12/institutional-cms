@@ -20,7 +20,7 @@
   {% if reports %}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {% for rep in reports %}
-        <article class="bg-base-100 border border-base-300 rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/40 transition-colors">
+        <article class="bg-base-100 border border-base-300 rounded-md overflow-hidden flex flex-col justify-between hover:border-primary/40 transition-colors">
           <div>
             {% if rep.report_image %}
               {% image rep.report_image fill-400x520 as r_img %}

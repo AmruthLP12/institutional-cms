@@ -16,7 +16,7 @@
 
       <h1 class="text-3xl sm:text-4xl font-serif font-bold text-base-content mb-4">{{ page.title }}</h1>
 
-      <div class="bg-base-200 border border-base-300 rounded-xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+      <div class="bg-base-200 border border-base-300 rounded-md p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
         <div>
           <span class="text-base-content/60 block font-semibold">Tender Type</span>
           <span class="font-medium text-base-content capitalize">{{ page.get_tender_type_display|default:page.tender_type }}</span>
@@ -43,7 +43,7 @@
     {% endif %}
 
     {% if page.document_file %}
-      <div class="p-6 bg-base-200 border border-base-300 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 my-8">
+      <div class="p-6 bg-base-200 border border-base-300 rounded-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 my-8">
         <div>
           <h2 class="font-bold font-serif text-lg text-base-content">Tender Document &amp; Specifications (NIT)</h2>
           <p class="text-xs text-base-content/70 mt-0.5">Download full bidding dossier, terms, and submission guidelines.</p>

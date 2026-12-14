@@ -18,7 +18,7 @@
   {% if announcements %}
     <div class="space-y-4">
       {% for announcement in announcements %}
-        <article class="p-5 sm:p-6 bg-base-100 border border-base-300 rounded-xl hover:border-primary/40 transition-colors {% if announcement.is_pinned %}border-l-4 border-l-secondary{% endif %}">
+        <article class="p-5 sm:p-6 bg-base-100 border border-base-300 rounded-md hover:border-primary/40 transition-colors {% if announcement.is_pinned %}border-l-4 border-l-secondary{% endif %}">
           <div class="flex items-center justify-between gap-4 mb-2">
             <div class="flex items-center gap-2">
               {% if announcement.is_pinned %}

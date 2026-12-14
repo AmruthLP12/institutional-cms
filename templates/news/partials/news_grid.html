@@ -38,11 +38,11 @@
       aria-label="News articles">
     {% for post in news_items %}
     <li>
-      <article class="card card-bordered bg-base-100 shadow-sm hover:shadow-lg transition-shadow duration-200 h-full flex flex-col">
+      <article class="card card-bordered bg-base-100 h-full flex flex-col">
 
         {# Featured image #}
         {% if post.featured_image %}
-        <figure class="aspect-video overflow-hidden rounded-t-2xl">
+        <figure class="aspect-video overflow-hidden rounded-t-md">
           {% image post.featured_image fill-600x338 as card_img %}
           <a href="{{ post.url }}" tabindex="-1" aria-hidden="true" class="block h-full">
             <img
@@ -57,7 +57,7 @@
         </figure>
         {% else %}
         {# Placeholder when no featured image #}
-        <div class="aspect-video bg-primary/10 rounded-t-2xl flex items-center justify-center" aria-hidden="true">
+        <div class="aspect-video bg-primary/10 rounded-t-md flex items-center justify-center" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-primary/20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
           </svg>

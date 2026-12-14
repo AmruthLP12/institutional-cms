@@ -35,7 +35,7 @@
   {% if projects %}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {% for project in projects %}
-        <article class="bg-base-100 border border-base-300 rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/40 transition-colors group">
+        <article class="bg-base-100 border border-base-300 rounded-md overflow-hidden flex flex-col justify-between hover:border-primary/40 transition-colors group">
           <div>
             {% if project.project_image %}
               {% image project.project_image fill-600x340 as p_img %}

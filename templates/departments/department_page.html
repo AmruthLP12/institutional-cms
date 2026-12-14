@@ -75,7 +75,7 @@
           <button
             @click="expanded = !expanded"
             class="flex items-center justify-between w-full px-5 py-4 font-semibold text-primary
-                   hover:bg-base-200 transition-colors rounded-t-2xl focus:outline-none
+                   hover:bg-base-200 transition-colors rounded-t-md focus:outline-none
                    focus-visible:ring-2 focus-visible:ring-secondary"
             :aria-expanded="expanded"
             aria-controls="dept-sidebar-details">
@@ -225,11 +225,11 @@
                role="list"
                aria-label="Department members">
             {% for person in people %}
-              <article class="card bg-base-100 border border-base-300 rounded-xl overflow-hidden
+              <article class="card bg-base-100 border border-base-300 rounded-md overflow-hidden
                               hover:border-primary/40 transition-colors"
                        role="listitem">
                 <a href="{{ person.url }}"
-                   class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl">
+                   class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
                   {# Profile photo #}
                   <figure class="aspect-square overflow-hidden bg-base-200 border-b border-base-300">
                     {% if person.photo %}
@@ -274,7 +274,7 @@
             Research Projects
           </h2>
 
-          <ul class="divide-y divide-base-300 rounded-xl border border-base-300 overflow-hidden"
+          <ul class="divide-y divide-base-300 rounded-md border border-base-300 overflow-hidden"
               role="list"
               aria-label="Related research projects">
             {% for project in research_projects %}

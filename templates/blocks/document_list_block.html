@@ -2,7 +2,7 @@
   {% if value.title %}
     <h3 class="text-xl font-serif font-bold text-base-content mb-4">{{ value.title }}</h3>
   {% endif %}
-  <div class="divide-y divide-base-300 border border-base-300 rounded-xl overflow-hidden bg-base-100">
+  <div class="divide-y divide-base-300 border border-base-300 rounded-md overflow-hidden bg-base-100">
     {% for item in value.documents %}
       {% if item.document %}
         <div class="p-4 flex items-center justify-between hover:bg-base-200/50 transition-colors">

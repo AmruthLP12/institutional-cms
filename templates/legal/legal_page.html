@@ -29,7 +29,7 @@
       </h1>
 
       <!-- Structured Metadata Grid -->
-      <div class="bg-base-200 border border-base-300 rounded-xl p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+      <div class="bg-base-200 border border-base-300 rounded-md p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
         <div>
           <span class="text-base-content/60 block uppercase tracking-wider font-semibold">Effective Date</span>
           <span class="font-medium text-base-content text-sm">{{ page.effective_from|date:"d F Y"|default:"Not specified" }}</span>
@@ -80,7 +80,7 @@
 
     <!-- Related Documents / Downloads -->
     {% if page.related_documents %}
-      <section class="mb-10 p-6 bg-base-100 border border-base-300 rounded-xl" aria-labelledby="docs-heading">
+      <section class="mb-10 p-6 bg-base-100 border border-base-300 rounded-md" aria-labelledby="docs-heading">
         <h2 id="docs-heading" class="text-lg font-serif font-bold text-base-content mb-4">Official Downloads &amp; Gazettes</h2>
         <div class="divide-y divide-base-200 text-sm">
           {% for doc_block in page.related_documents %}
@@ -104,7 +104,7 @@
 
     <!-- Policy Contact / Inquiries -->
     {% if page.contact_email or page.contact_phone %}
-      <footer class="p-4 bg-base-200 border border-base-300 rounded-xl text-xs text-base-content/75 flex flex-wrap items-center justify-between gap-4">
+      <footer class="p-4 bg-base-200 border border-base-300 rounded-md text-xs text-base-content/75 flex flex-wrap items-center justify-between gap-4">
         <div>
           <strong>Policy Inquiries:</strong>
           {% if page.contact_email %} Email: <a href="mailto:{{ page.contact_email }}" class="text-primary underline">{{ page.contact_email }}</a>{% endif %}

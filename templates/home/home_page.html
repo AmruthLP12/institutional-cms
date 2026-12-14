@@ -79,8 +79,8 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
       {% for ql in quick_links %}
         <a href="{{ ql.get_url }}"
-           class="p-3.5 bg-base-200/60 hover:bg-base-200 border border-base-300 hover:border-primary/50 rounded-2xl text-center transition-all group shadow-xs hover:shadow-sm flex flex-col items-center justify-center">
-          <div class="w-9 h-9 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-content flex items-center justify-center mb-2 transition-all">
+           class="p-3.5 bg-base-200/60 hover:bg-base-200 border border-base-300 hover:border-primary/50 rounded-md text-center transition-all group shadow-xs hover:shadow-sm flex flex-col items-center justify-center">
+          <div class="w-9 h-9 rounded-md bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-content flex items-center justify-center mb-2 transition-all">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
@@ -124,7 +124,7 @@
       {% if featured_news %}
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {% for item in featured_news %}
-            <article class="bg-base-100 border border-base-300 rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col">
+            <article class="bg-base-100 border border-base-300 rounded-md overflow-hidden shadow-xs hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col">
               {% if item.featured_image %}
                 {% image item.featured_image fill-600x380 as news_thumb %}
                 <img src="{{ news_thumb.url }}" alt="{{ item.headline }}" class="w-full h-44 object-cover" loading="lazy" />
@@ -168,7 +168,7 @@
 
       <!-- Official Circulars / Notices -->
       {% if notices %}
-        <div class="mt-10 p-6 bg-base-200/60 border border-base-300 rounded-2xl">
+        <div class="mt-10 p-6 bg-base-200/60 border border-base-300 rounded-md">
           <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-base-300">
             <h3 class="font-serif font-bold text-lg text-heading">Official Circulars &amp; Orders</h3>
             <a href="/notices/" class="text-xs font-semibold text-primary hover:text-secondary hover:underline">All notices &rarr;</a>
@@ -206,9 +206,9 @@
       {% if upcoming_events %}
         <div class="space-y-4">
           {% for ev in upcoming_events %}
-            <article class="p-4 bg-base-100 border border-base-300 rounded-2xl shadow-xs hover:border-primary/40 hover:shadow-sm transition-all flex gap-4 items-start">
+            <article class="p-4 bg-base-100 border border-base-300 rounded-md shadow-xs hover:border-primary/40 hover:shadow-sm transition-all flex gap-4 items-start">
               <!-- Date Badge (Consumes theme primary and accent) -->
-              <div class="shrink-0 w-12 h-14 bg-primary text-primary-content rounded-xl flex flex-col items-center justify-center text-center shadow-xs">
+              <div class="shrink-0 w-12 h-14 bg-primary text-primary-content rounded-md flex flex-col items-center justify-center text-center shadow-xs">
                 <span class="text-[10px] uppercase font-bold tracking-wider text-accent leading-none mb-1">{{ ev.start_datetime|date:"M" }}</span>
                 <span class="text-lg font-bold font-serif leading-none">{{ ev.start_datetime|date:"d" }}</span>
               </div>
@@ -241,8 +241,8 @@
       {% endif %}
 
       <!-- Work & Collaborate Card (Theme Primary) -->
-      <div class="mt-8 p-6 bg-primary text-primary-content rounded-2xl shadow-md border border-primary/20">
-        <div class="w-8 h-8 rounded-xl bg-accent/20 text-accent flex items-center justify-center mb-3">
+      <div class="mt-8 p-6 bg-primary text-primary-content rounded-md shadow-md border border-primary/20">
+        <div class="w-8 h-8 rounded-md bg-accent/20 text-accent flex items-center justify-center mb-3">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
@@ -252,11 +252,11 @@
           Discover current procurement notices, career vacancies, and collaborative grant opportunities at Nakashara.
         </p>
         <div class="flex flex-col gap-2.5 text-xs font-semibold">
-          <a href="/tenders/" class="btn btn-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 justify-between rounded-xl transition-all">
+          <a href="/tenders/" class="btn btn-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 justify-between rounded-md transition-all">
             <span>Active Tenders &amp; Notices</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
-          <a href="/careers/" class="btn btn-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 justify-between rounded-xl transition-all">
+          <a href="/careers/" class="btn btn-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 justify-between rounded-md transition-all">
             <span>Career Opportunities</span>
             <span aria-hidden="true">&rarr;</span>
           </a>

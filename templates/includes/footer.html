@@ -1,7 +1,7 @@
 {# Reusable Institutional Footer Partial #}
 {% load wagtailimages_tags %}
 {% with s=settings|default:site_settings|default:institution_settings %}
-<footer class="institutional-footer mt-20 border-t-2 border-accent/40" style="background-color: var(--color-footer-bg); color: var(--color-footer-text);" aria-label="Institutional Footer">
+<footer class="institutional-footer mt-20 border-t-4 border-accent bg-footer-bg text-footer-text" aria-label="Institutional Footer">
 
   <!-- Top Footer: Identity, Address, Contact & Dynamic Link Groups -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
@@ -14,7 +14,7 @@
           {% image s.logo height-40 as footer_logo %}
           <img src="{{ footer_logo.url }}" alt="{{ s.logo_alt_text }}" class="h-10 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity" />
         {% else %}
-          <div class="w-10 h-10 rounded-xl bg-black/40 text-accent font-serif font-black text-xl flex items-center justify-center border border-white/10">
+          <div class="w-10 h-10 rounded-md bg-accent text-accent-content font-serif font-black text-xl flex items-center justify-center">
             {{ s.institution_short_name|slice:":1"|default:"N" }}
           </div>
         {% endif %}
@@ -94,7 +94,7 @@
 
     <!-- Dynamic Footer Link Groups (span remaining 8 cols) -->
     {% if footer_groups %}
-      <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-{{ footer_groups|length|default:3 }} gap-8">
+      <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
         {% for group in footer_groups %}
           <div>
             <h3 class="text-xs font-bold uppercase tracking-widest text-accent mb-4 font-serif border-b border-white/10 pb-2">
@@ -104,9 +104,8 @@
               {% for link in group.links.all %}
                 <li>
                   <a href="{{ link.get_url }}"
-                    class="text-sm opacity-80 hover:opacity-100 hover:text-accent hover:translate-x-0.5 transition-all inline-flex items-center gap-1.5 group"
+                    class="text-sm opacity-85 hover:opacity-100 hover:text-accent hover:underline underline-offset-4"
                     {% if link.open_in_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}>
-                    <span class="w-1 h-1 rounded-full bg-accent/40 group-hover:bg-accent transition-colors shrink-0"></span>
                     {{ link.label }}
                   </a>
                 </li>
@@ -166,8 +165,6 @@
         {% if s.footer_copyright_text %}&bull; {{ s.footer_copyright_text }}{% endif %}
       </div>
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <span>WCAG 2.2 AA Target</span>
-        <span class="opacity-40" aria-hidden="true">&bull;</span>
         <a href="/contact/" class="hover:text-accent transition-colors">Grievance &amp; Feedback</a>
         <span class="opacity-40" aria-hidden="true">&bull;</span>
         <a href="/sitemap.xml" class="hover:text-accent transition-colors">Sitemap</a>

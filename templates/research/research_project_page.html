@@ -22,7 +22,7 @@
       </h1>
 
       {% if page.summary %}
-        <div class="text-base text-base-content/90 font-medium leading-relaxed bg-base-200 p-4 sm:p-5 rounded-xl border border-base-300">
+        <div class="text-base text-base-content/90 font-medium leading-relaxed bg-base-200 p-4 sm:p-5 rounded-md border border-base-300">
           {{ page.summary }}
         </div>
       {% endif %}
@@ -33,7 +33,7 @@
       <div class="lg:col-span-8">
         {% if page.project_image %}
           {% image page.project_image width-1200 as p_hero %}
-          <img src="{{ p_hero.url }}" alt="{{ page.title }}" class="w-full h-auto rounded-xl border border-base-300 mb-8" />
+          <img src="{{ p_hero.url }}" alt="{{ page.title }}" class="w-full h-auto rounded-md border border-base-300 mb-8" />
         {% endif %}
 
         <div class="prose max-w-none text-base-content/90 leading-relaxed mb-8">
@@ -45,7 +45,7 @@
 
       <!-- Project Metadata Sidebar (4 cols) -->
       <div class="lg:col-span-4 space-y-6">
-        <div class="bg-base-100 p-6 rounded-xl border border-base-300 space-y-4 text-xs">
+        <div class="bg-base-100 p-6 rounded-md border border-base-300 space-y-4 text-xs">
           <h3 class="font-serif font-bold text-base text-base-content border-b border-base-300 pb-2">
             Project Overview
           </h3>
@@ -99,7 +99,7 @@
           {% endif %}
         </div>
 
-        <div class="p-4 bg-base-200 border border-base-300 rounded-xl text-xs text-base-content/80 leading-relaxed">
+        <div class="p-4 bg-base-200 border border-base-300 rounded-md text-xs text-base-content/80 leading-relaxed">
           For research partnerships or laboratory visits, contact the PI or the Office of Research at <a href="mailto:research@nakashara.example.org" class="text-primary font-semibold hover:underline">research@nakashara.example.org</a>.
         </div>
       </div>

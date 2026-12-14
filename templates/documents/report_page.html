@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="max-w-4xl mx-auto px-4 py-10">
-  <article class="bg-base-100 p-6 sm:p-8 rounded-xl border border-base-300">
+  <article class="bg-base-100 p-6 sm:p-8 rounded-md border border-base-300">
     <div class="badge badge-neutral text-xs mb-3 font-medium">Report Year: {{ page.report_year }}</div>
     <h1 class="text-2xl sm:text-4xl font-serif font-bold text-base-content tracking-tight mb-4">{{ page.title }}</h1>
 
@@ -12,7 +12,7 @@
     {% endif %}
 
     {% if page.document_file %}
-      <div class="p-5 bg-base-200 border border-base-300 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 my-6">
+      <div class="p-5 bg-base-200 border border-base-300 rounded-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 my-6">
         <div>
           <h2 class="font-serif font-bold text-base text-base-content mb-1">Official Archival Report</h2>
           <p class="text-xs text-base-content/70">Official institutional publication</p>
