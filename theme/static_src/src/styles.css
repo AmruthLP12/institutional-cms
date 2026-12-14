@@ -17,6 +17,16 @@
 
 :root,
 [data-theme] {
+  /* DaisyUI shape tokens (themes are disabled, so define them here) */
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
   --color-badge-primary-bg: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
   --color-badge-primary-text: color-mix(in srgb, var(--color-primary) 62%, var(--color-text-main));
   --color-badge-primary-border: color-mix(in srgb, var(--color-primary) 32%, var(--color-surface));
@@ -107,6 +117,8 @@
   --color-surface-elevated: var(--color-surface-elevated);
   --color-page-bg: var(--color-page-bg);
   --color-nav-bg: var(--color-nav-bg);
+  --color-nav-band: var(--color-nav-band);
+  --color-nav-band-fg: var(--color-nav-band-fg);
   --color-header-bg: var(--color-header-bg);
   --color-footer-bg: var(--color-footer-bg);
   --color-footer-text: var(--color-footer-text);
@@ -519,9 +531,9 @@
   .select,
   .textarea {
     width: 100%;
-    border-radius: 0.5rem;
-    border: 1px solid var(--color-border-default);
-    background-color: var(--color-surface);
+    border-radius: 0.25rem;
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-page-bg);
     color: var(--color-text-main);
     padding: 0.625rem 0.875rem;
     font-size: 0.875rem;
