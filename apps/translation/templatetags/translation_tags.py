@@ -18,7 +18,7 @@ def get_site_languages(context):
 
     managed = ManagedLanguage.objects.filter(is_enabled=True).select_related("locale").order_by("sort_order")
     if managed.exists():
-        return [
+        langs = [
             {
                 "code": m.locale.language_code,
                 "name": m.native_name,
@@ -27,6 +27,15 @@ def get_site_languages(context):
             }
             for m in managed
         ]
+        # The default language must always be offered, even if nobody registered it
+        default = Locale.get_default().language_code
+        if default not in {lang["code"] for lang in langs}:
+            info = get_language_info(default)
+            langs.insert(
+                0,
+                {"code": default, "name": info["name_local"], "is_default": True, "is_rtl": info["bidi"]},
+            )
+        return langs
 
     # Fallback to DB Locales
     locales = Locale.objects.all()

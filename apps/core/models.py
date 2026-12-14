@@ -2,6 +2,8 @@
 Core app — base models, reusable blocks, shared utilities, and scheduled visibility system.
 """
 
+import re
+
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.http import Http404
@@ -193,6 +195,17 @@ class ScheduledVisibilityModel(models.Model):
 # ---------------------------------------------------------------------------
 
 
+def fix_void_br(page) -> None:
+    """Draftail cannot open a bare <br>; rewrite it as <br/> in every rich text field."""
+    from wagtail.fields import RichTextField
+
+    for f in page._meta.get_fields():
+        if isinstance(f, RichTextField):
+            value = getattr(page, f.name, "")
+            if value and "<br>" in value:
+                setattr(page, f.name, re.sub(r"<br\s*>", "<br/>", value))
+
+
 class BasePage(ScheduledVisibilityModel, Page):
     """
     Abstract base page with SEO, metadata, and scheduled visibility fields.
@@ -260,6 +273,10 @@ class BasePage(ScheduledVisibilityModel, Page):
         index.FilterField("display_start"),
         index.FilterField("display_end"),
     ]
+
+    def full_clean(self, *args, **kwargs):
+        fix_void_br(self)
+        return super().full_clean(*args, **kwargs)
 
     def serve(self, request, *args, **kwargs):
         """

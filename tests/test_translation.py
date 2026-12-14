@@ -46,9 +46,7 @@ class TestMultilingualSystem:
         """Verify TranslationEngine clones page and marks as draft."""
         kn_locale, _ = Locale.objects.get_or_create(language_code="kn")
         engine = TranslationEngine(provider=MockTranslationProvider())
-        translated_home = engine.translate_page(
-            home_page, kn_locale, save_draft=True
-        )
+        translated_home = engine.translate_page(home_page, kn_locale, save_draft=True)
 
         assert translated_home.locale == kn_locale
         assert translated_home.title == "ನಕಾಶರ"
@@ -65,9 +63,7 @@ class TestMultilingualSystem:
         """Verify modifying the source page marks translation as outdated."""
         hi_locale, _ = Locale.objects.get_or_create(language_code="hi")
         engine = TranslationEngine(provider=MockTranslationProvider())
-        translated_home = engine.translate_page(
-            home_page, hi_locale, save_draft=True
-        )
+        translated_home = engine.translate_page(home_page, hi_locale, save_draft=True)
         record = TranslationRecord.objects.get(translated_page=translated_home)
 
         # Before modifying source
@@ -156,7 +152,10 @@ class TestTranslationStatusReport:
         assert effective_status(live, fresh) == "published"
         assert effective_status(draft, fresh) == "draft"
         assert effective_status(live, stale) == "outdated"
-        assert effective_status(draft, NS(is_outdated=lambda: False, status="in_review")) == "in_review"
+        assert (
+            effective_status(draft, NS(is_outdated=lambda: False, status="in_review"))
+            == "in_review"
+        )
 
     def test_overview_counts_and_view(self, client, admin_user, home_page):
         from django.core.management import call_command
@@ -169,7 +168,10 @@ class TestTranslationStatusReport:
         assert "Translation status" in html
         assert "Draft / unreviewed" in html
         # filter works
-        assert client.get("/admin/translation-status/?lang=hi&status=missing").status_code == 200
+        assert (
+            client.get("/admin/translation-status/?lang=hi&status=missing").status_code
+            == 200
+        )
 
     def test_view_requires_admin_access(self, client, home_page):
         assert client.get("/admin/translation-status/").status_code == 302
@@ -183,7 +185,9 @@ class TestTranslationSetStatus:
         from apps.translation.models import TranslationRecord
 
         call_command("setup_languages", languages="hi")
-        return TranslationRecord.objects.filter(translated_page__locale__language_code="hi").first()
+        return TranslationRecord.objects.filter(
+            translated_page__locale__language_code="hi"
+        ).first()
 
     def test_mark_in_review_and_back(self, client, admin_user, home_page):
         rec = self._draft(home_page)
@@ -199,7 +203,9 @@ class TestTranslationSetStatus:
         rec.refresh_from_db()
         assert rec.status == "draft"
 
-    def test_get_rejected_bad_status_and_open_redirect(self, client, admin_user, home_page):
+    def test_get_rejected_bad_status_and_open_redirect(
+        self, client, admin_user, home_page
+    ):
         rec = self._draft(home_page)
         client.force_login(admin_user)
         base = f"/admin/translation-status/{rec.translated_page_id}/set/"
@@ -212,7 +218,9 @@ class TestTranslationSetStatus:
         rec = self._draft(home_page)
         user = django_user_model.objects.create_user("plain", password="pw")
         client.force_login(user)
-        resp = client.post(f"/admin/translation-status/{rec.translated_page_id}/set/in_review/")
+        resp = client.post(
+            f"/admin/translation-status/{rec.translated_page_id}/set/in_review/"
+        )
         assert resp.status_code in (302, 403)  # redirected away from admin or denied
         rec.refresh_from_db()
         assert rec.status == "draft"
@@ -287,6 +295,43 @@ def test_fixed_template_links_point_at_seeded_pages(client):
     call_command("seed_cms", demo=True, legal=True, navigation=True)
     paths = set()
     for f in Path("templates").rglob("*.html"):
-        paths |= set(re.findall(r"localized_path '(/[^']+)'", f.read_text(encoding="utf-8")))
-    missing = [p for p in sorted(paths) if client.get(p, follow=True).status_code != 200]
+        paths |= set(
+            re.findall(r"localized_path '(/[^']+)'", f.read_text(encoding="utf-8"))
+        )
+    missing = [
+        p for p in sorted(paths) if client.get(p, follow=True).status_code != 200
+    ]
     assert not missing, f"dead hardcoded links: {missing}"
+
+
+@pytest.mark.django_db
+def test_switcher_always_offers_default_language(home_page):
+    from apps.translation.models import LanguageSettings, ManagedLanguage
+    from apps.translation.templatetags.translation_tags import get_site_languages
+
+    hi = Locale.objects.create(language_code="hi")
+    setting = LanguageSettings.objects.create(site=home_page.get_site())
+    ManagedLanguage.objects.create(
+        setting=setting, locale=hi, native_name="हिन्दी", is_enabled=True
+    )
+    codes = [lang["code"] for lang in get_site_languages({})]
+    assert codes == ["en", "hi"]
+
+
+@pytest.mark.django_db
+def test_bare_br_is_fixed_so_contact_editor_opens(client, admin_user, home_page):
+    from apps.content.models import ContactPage
+
+    page = ContactPage(
+        title="Contact",
+        slug="contact",
+        address_block="<p>A<br>B</p>",
+        from_address="a@example.org",
+        to_address="b@example.org",
+    )
+    home_page.add_child(instance=page)
+    page.full_clean()
+    assert "<br>" not in page.address_block
+    page.save()
+    client.force_login(admin_user)
+    assert client.get(f"/admin/pages/{page.id}/edit/").status_code == 200
