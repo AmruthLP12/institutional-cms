@@ -1,4 +1,4 @@
-{% load static tailwind_tags wagtailcore_tags wagtailimages_tags translation_tags %}
+{% load static tailwind_tags wagtailcore_tags wagtailimages_tags translation_tags staff_bar %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE|default:'en' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}"
   data-theme="{{ site_settings.active_theme|default:'ink-vermilion' }}" class="h-full scroll-smooth">
@@ -322,6 +322,8 @@
   {% block footer %}
   {% include "includes/footer.html" %}
   {% endblock %}
+
+  {% staff_bar %}
 
   {% block extra_js %}{% endblock %}
 </body>

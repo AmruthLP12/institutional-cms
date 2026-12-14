@@ -32,6 +32,13 @@ class Command(BaseCommand):
             else:
                 self.stdout.write(f"Group already exists: {group_name}")
 
+            # Every staff group must be able to enter the Wagtail admin
+            group.permissions.add(
+                Permission.objects.get(
+                    content_type__app_label="wagtailadmin", codename="access_admin"
+                )
+            )
+
             # Assign Wagtail page permissions if root page exists
             if root_page:
                 if group_name in ["Administrators", "Content Publishers"]:

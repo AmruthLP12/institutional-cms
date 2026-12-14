@@ -1,0 +1,21 @@
+{% if edit_url or add_links %}
+<div class="no-print fixed bottom-4 left-4 z-50 flex items-center gap-2 text-white border border-accent shadow-lg px-3 py-2 text-sm"
+     style="background-color: var(--color-footer-bg)" role="region" aria-label="Staff tools"
+     x-data="{ add: false }" @keydown.escape="add = false">
+  {% if edit_url %}
+    <a href="{{ edit_url }}" class="btn btn-sm bg-accent text-accent-content border-accent">Edit page</a>
+  {% endif %}
+  {% if add_links %}
+    <div class="relative">
+      <button type="button" @click="add = !add" @click.outside="add = false" class="btn btn-sm btn-outline text-white border-white/40"
+              aria-haspopup="true" :aria-expanded="add.toString()">+ Add</button>
+      <ul x-show="add" x-cloak class="absolute bottom-full left-0 mb-2 w-56 bg-surface text-text-main border border-border-strong shadow-lg py-1" role="menu">
+        {% for link in add_links %}
+          <li role="none"><a href="{{ link.url }}" role="menuitem" class="block px-4 py-2 text-sm font-medium hover:bg-hover-bg">New {{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  <a href="{{ explore_url }}" class="text-xs underline underline-offset-4 text-white/80 hover:text-accent">Admin</a>
+</div>
+{% endif %}
