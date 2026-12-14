@@ -307,7 +307,7 @@ class SiteSettings(BaseSiteSetting):
                 FieldPanel("theme", widget=ThemeRadioSelect),
             ],
             heading="Website Design Theme",
-            help_text="Select one of the five calm, accessible institutional themes. Changes apply immediately to all public pages upon saving.",
+            help_text="Select one of the three accessible institutional themes (two light, one dark). Changes apply immediately to all public pages upon saving.",
         ),
     ]
 
@@ -441,7 +441,7 @@ class SiteSettings(BaseSiteSetting):
     @property
     def active_theme(self) -> str:
         """
-        Return validated active theme identifier ('academic-blue', 'sage-ivory', etc.).
+        Return validated active theme identifier, falling back to DEFAULT_THEME.
         Safely falls back to DEFAULT_THEME ('academic-blue') if missing, empty, or invalid.
         """
         return get_active_theme_identifier(self.theme)

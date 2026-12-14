@@ -214,92 +214,6 @@ Renders 5 institutional themes with palettes and compact component previews.
       color: var(--preview-text-main);
     }
 
-    /* Scoped Theme Preview Tokens */
-    .nakashara-theme-card[data-theme-choice="academic-blue"] {
-      --preview-primary: #17365D;
-      --preview-primary-fg: #FFFFFF;
-      --preview-secondary: #52749A;
-      --preview-surface-secondary: #EEF2F6;
-      --preview-accent: #D6A75D;
-      --preview-surface: #FFFFFF;
-      --preview-page-bg: #F7F8FA;
-      --preview-text-main: #202C3A;
-      --preview-text-heading: #17365D;
-      --preview-text-muted: #566579;
-      --preview-link: #17365D;
-      --preview-border-default: #E2E8F0;
-      --preview-badge-secondary-bg: #EEF3F8;
-      --preview-badge-secondary-text: #264361;
-      --preview-badge-secondary-border: #CADAE8;
-    }
-    .nakashara-theme-card[data-theme-choice="sage-ivory"] {
-      --preview-primary: #344B40;
-      --preview-primary-fg: #FFFFFF;
-      --preview-secondary: #718878;
-      --preview-surface-secondary: #EAECE2;
-      --preview-accent: #C6AD7A;
-      --preview-surface: #FFFFFF;
-      --preview-page-bg: #F5F6F0;
-      --preview-text-main: #28342D;
-      --preview-text-heading: #344B40;
-      --preview-text-muted: #5C6F64;
-      --preview-link: #344B40;
-      --preview-border-default: #E1E5DC;
-      --preview-badge-secondary-bg: #EFF4F0;
-      --preview-badge-secondary-text: #304638;
-      --preview-badge-secondary-border: #CAD7CE;
-    }
-    .nakashara-theme-card[data-theme-choice="slate-steel"] {
-      --preview-primary: #334155;
-      --preview-primary-fg: #FFFFFF;
-      --preview-secondary: #647C91;
-      --preview-surface-secondary: #E7ECF0;
-      --preview-accent: #B68D58;
-      --preview-surface: #FFFFFF;
-      --preview-page-bg: #F3F5F7;
-      --preview-text-main: #273444;
-      --preview-text-heading: #334155;
-      --preview-text-muted: #596A7C;
-      --preview-link: #334155;
-      --preview-border-default: #E2E8F0;
-      --preview-badge-secondary-bg: #EFF3F7;
-      --preview-badge-secondary-text: #304150;
-      --preview-badge-secondary-border: #CAD5E0;
-    }
-    .nakashara-theme-card[data-theme-choice="burgundy-cream"] {
-      --preview-primary: #633B43;
-      --preview-primary-fg: #FFFFFF;
-      --preview-secondary: #987078;
-      --preview-surface-secondary: #F2EAE0;
-      --preview-accent: #B99A66;
-      --preview-surface: #FFFFFF;
-      --preview-page-bg: #FAF7F2;
-      --preview-text-main: #382D30;
-      --preview-text-heading: #633B43;
-      --preview-text-muted: #735D63;
-      --preview-link: #633B43;
-      --preview-border-default: #EBE2D8;
-      --preview-badge-secondary-bg: #F8F0F2;
-      --preview-badge-secondary-text: #57373D;
-      --preview-badge-secondary-border: #E3CCD1;
-    }
-    .nakashara-theme-card[data-theme-choice="teal-stone"] {
-      --preview-primary: #244B4B;
-      --preview-primary-fg: #FFFFFF;
-      --preview-secondary: #588481;
-      --preview-surface-secondary: #E7ECEB;
-      --preview-accent: #C5A46A;
-      --preview-surface: #FFFFFF;
-      --preview-page-bg: #F5F7F6;
-      --preview-text-main: #293838;
-      --preview-text-heading: #244B4B;
-      --preview-text-muted: #587070;
-      --preview-link: #244B4B;
-      --preview-border-default: #E0E7E6;
-      --preview-badge-secondary-bg: #EEF5F4;
-      --preview-badge-secondary-text: #254442;
-      --preview-badge-secondary-border: #C7DDD9;
-    }
   </style>
 
   <!-- Active Theme Summary Banner -->
@@ -325,6 +239,7 @@ Renders 5 institutional themes with palettes and compact component previews.
         <label
           class="nakashara-theme-card {% if opt.attrs.checked or opt.is_currently_active %}is-selected{% endif %}"
           data-theme-choice="{{ opt.value }}"
+          style="--preview-primary:{{ colors.primary }};--preview-primary-fg:{{ colors.primary_fg }};--preview-secondary:{{ colors.secondary }};--preview-surface-secondary:{{ colors.surface_secondary }};--preview-accent:{{ colors.accent }};--preview-surface:{{ colors.surface }};--preview-page-bg:{{ colors.page_bg }};--preview-text-main:{{ colors.text_main }};--preview-text-heading:{{ colors.text_heading }};--preview-text-muted:{{ colors.text_muted }};--preview-link:{{ colors.link }};--preview-border-default:{{ colors.border_default }};--preview-badge-secondary-bg:color-mix(in srgb,{{ colors.secondary }} 12%,{{ colors.surface }});--preview-badge-secondary-text:color-mix(in srgb,{{ colors.secondary }} 62%,{{ colors.text_main }});--preview-badge-secondary-border:color-mix(in srgb,{{ colors.secondary }} 32%,{{ colors.surface }})"
           for="{{ opt.attrs.id }}"
           id="card-{{ opt.attrs.id }}"
         >

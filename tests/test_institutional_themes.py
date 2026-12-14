@@ -2,9 +2,9 @@
 Test Suite for Institutional Design Themes & Admin-Managed Theme Selection.
 
 Covers:
-- Default theme when no setting exists ('academic-blue')
-- Each of the five valid theme identifiers
-- Invalid theme fallback to 'academic-blue'
+- Default theme when no setting exists ('ink-vermilion')
+- Each of the valid theme identifiers
+- Invalid theme fallback to 'ink-vermilion'
 - Theme selection through Wagtail Site Settings
 - Multi-site theme isolation
 - Public templates receiving the correct theme
@@ -44,26 +44,24 @@ class TestInstitutionalThemes:
     """Comprehensive test suite for institutional themes."""
 
     def test_default_theme_when_no_setting_exists(self, client: Client, seeded_site):
-        """When settings have empty or default theme, active_theme must be academic-blue."""
+        """When settings have empty or default theme, active_theme must be ink-vermilion."""
         settings = SiteSettings.for_site(seeded_site)
         settings.theme = ""
         settings.save()
 
         assert settings.active_theme == DEFAULT_THEME
-        assert settings.active_theme == "academic-blue"
+        assert settings.active_theme == "ink-vermilion"
 
         resp = client.get(seeded_site.root_page.url)
         assert resp.status_code == 200
-        assert b'data-theme="academic-blue"' in resp.content
+        assert b'data-theme="ink-vermilion"' in resp.content
 
-    def test_all_five_valid_theme_identifiers(self, client: Client, seeded_site):
-        """Each of the five institutional themes can be activated and renders correctly."""
+    def test_all_valid_theme_identifiers(self, client: Client, seeded_site):
+        """Each of the institutional themes can be activated and renders correctly."""
         expected_themes = [
-            "academic-blue",
-            "sage-ivory",
-            "slate-steel",
-            "burgundy-cream",
-            "teal-stone",
+            "ink-vermilion",
+            "forest-brass",
+            "midnight",
         ]
         assert set(expected_themes) == VALID_THEMES
 
@@ -87,7 +85,7 @@ class TestInstitutionalThemes:
             assert f'data-theme="{theme_id}"'.encode() in resp.content
 
     def test_invalid_theme_fallback(self, client: Client, seeded_site):
-        """Invalid, legacy, or injection theme strings safely fall back to academic-blue."""
+        """Invalid, legacy, or injection theme strings safely fall back to ink-vermilion."""
         settings = SiteSettings.for_site(seeded_site)
 
         for invalid_val in [
@@ -103,11 +101,11 @@ class TestInstitutionalThemes:
             settings.save()
 
             assert settings.active_theme == DEFAULT_THEME
-            assert settings.active_theme == "academic-blue"
+            assert settings.active_theme == "ink-vermilion"
 
             resp = client.get(seeded_site.root_page.url)
             assert resp.status_code == 200
-            assert b'data-theme="academic-blue"' in resp.content
+            assert b'data-theme="ink-vermilion"' in resp.content
             # Ensure no unescaped injection or invalid string in data-theme
             assert f'data-theme="{invalid_val}"'.encode() not in resp.content
 
@@ -119,7 +117,7 @@ class TestInstitutionalThemes:
         site1.save()
 
         settings_site1 = SiteSettings.for_site(site1)
-        settings_site1.theme = "sage-ivory"
+        settings_site1.theme = "forest-brass"
         settings_site1.save()
 
         # Create second home page and site
@@ -140,28 +138,28 @@ class TestInstitutionalThemes:
         )
 
         settings_site2 = SiteSettings.for_site(site2)
-        settings_site2.theme = "burgundy-cream"
+        settings_site2.theme = "midnight"
         settings_site2.save()
 
         # Verify database isolation
-        assert SiteSettings.for_site(site1).active_theme == "sage-ivory"
-        assert SiteSettings.for_site(site2).active_theme == "burgundy-cream"
+        assert SiteSettings.for_site(site1).active_theme == "forest-brass"
+        assert SiteSettings.for_site(site2).active_theme == "midnight"
 
         # Verify context processor per site request
         rf = RequestFactory()
 
         req1 = rf.get("/", HTTP_HOST="localhost")
         req1.site = site1
-        assert site_context(req1)["site_settings"].active_theme == "sage-ivory"
+        assert site_context(req1)["site_settings"].active_theme == "forest-brass"
 
         req2 = rf.get("/", HTTP_HOST="testserver:8080")
         req2.site = site2
-        assert site_context(req2)["site_settings"].active_theme == "burgundy-cream"
+        assert site_context(req2)["site_settings"].active_theme == "midnight"
 
     def test_public_templates_receive_correct_theme(self, client: Client, seeded_site):
         """All public sections inherit the active theme."""
         settings = SiteSettings.for_site(seeded_site)
-        settings.theme = "teal-stone"
+        settings.theme = "forest-brass"
         settings.save()
 
         urls_to_test = [
@@ -180,7 +178,7 @@ class TestInstitutionalThemes:
         for url in urls_to_test:
             resp = client.get(url)
             assert resp.status_code == 200, f"Failed at URL {url}"
-            assert b'data-theme="teal-stone"' in resp.content, f"data-theme missing on {url}"
+            assert b'data-theme="forest-brass"' in resp.content, f"data-theme missing on {url}"
 
     def test_theme_selection_permissions(self, client: Client, seeded_site):
         """Standard non-staff users cannot edit site settings; staff with permission can."""
@@ -206,11 +204,9 @@ class TestInstitutionalThemes:
         client.force_login(user_admin)
         admin_resp = client.get("/admin/settings/site_settings/sitesettings/", follow=True)
         assert admin_resp.status_code == 200
-        assert b"Academic Blue" in admin_resp.content
-        assert b"Sage &amp; Ivory" in admin_resp.content or b"Sage & Ivory" in admin_resp.content
-        assert b"Slate &amp; Steel" in admin_resp.content or b"Slate & Steel" in admin_resp.content
-        assert b"Burgundy &amp; Cream" in admin_resp.content or b"Burgundy & Cream" in admin_resp.content
-        assert b"Teal &amp; Stone" in admin_resp.content or b"Teal & Stone" in admin_resp.content
+        assert b"Ink &amp; Vermilion" in admin_resp.content or b"Ink & Vermilion" in admin_resp.content
+        assert b"Forest &amp; Brass" in admin_resp.content or b"Forest & Brass" in admin_resp.content
+        assert b"Midnight" in admin_resp.content
 
     def test_no_daisyui_builtin_themes_configuration(self):
         """Verify DaisyUI theme system configuration and built-in palettes are completely removed."""
@@ -232,16 +228,19 @@ class TestInstitutionalThemes:
         assert '[data-theme="autumn"]' not in styles_content
         assert '[data-theme="luxury"]' not in styles_content
 
-        # Must contain all five institutional theme token definitions
-        for theme_id in VALID_THEMES:
-            assert f'[data-theme="{theme_id}"]' in styles_content
+        # Theme tokens are generated from themes.py and must be up to date
+        from apps.site_settings.themes import render_theme_css
+        generated = styles_path.parent / "themes.generated.css"
+        assert generated.read_text(encoding="utf-8") == render_theme_css(), (
+            "themes.generated.css is stale: run manage.py build_theme_css"
+        )
 
         # 2. Inspect compiled CSS distribution
         dist_css_path = base_dir / "theme" / "static" / "css" / "dist" / "styles.css"
         assert dist_css_path.exists()
         dist_content = dist_css_path.read_text(encoding="utf-8")
 
-        # Compiled CSS must define the 5 institutional themes
+        # Compiled CSS must define the institutional themes
         for theme_id in VALID_THEMES:
             assert f'data-theme="{theme_id}"' in dist_content or f'data-theme={theme_id}' in dist_content
 
