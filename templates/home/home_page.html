@@ -218,7 +218,7 @@
                   <a href="{{ ev.url }}">{{ ev.title }}</a>
                 </h3>
                 <p class="text-xs text-base-content/70 flex items-center gap-1 mb-1">
-                  <svg class="w-3.5 h-3.5 shrink-0 text-base-content/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  {% include "includes/icon.html" with name="clock" class="w-3.5 h-3.5 shrink-0 text-base-content/50" %}
                   <span>{{ ev.start_datetime|date:"g:i A" }}{% if ev.location_name %} &bull; {{ ev.location_name }}{% endif %}</span>
                 </p>
                 {% if ev.registration_url and not ev.is_registration_closed %}
