@@ -43,8 +43,15 @@ def site_context(request):
         banner = AlertBanner.objects.visible().first()
         context["alert_banner"] = banner
 
+        from django.conf import settings
         from django.utils.translation import get_language, get_language_bidi
-        context["LANGUAGE_CODE"] = get_language() or "en"
+
+        language = get_language() or "en"
+        context["LANGUAGE_CODE"] = language
+        # "" for the default language, "/hi" otherwise: prefix for internal links
+        context["lang_prefix"] = (
+            "" if language == settings.LANGUAGE_CODE else f"/{language}"
+        )
         context["LANGUAGE_BIDI"] = get_language_bidi()
 
     except Exception:
@@ -56,5 +63,6 @@ def site_context(request):
         context["alert_banner"] = None
         context["LANGUAGE_CODE"] = "en"
         context["LANGUAGE_BIDI"] = False
+        context["lang_prefix"] = ""
 
     return context

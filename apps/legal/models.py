@@ -50,6 +50,7 @@ class LegalIndexPage(BasePage):
             LegalPage.objects.live()
             .public()
             .visible()
+            .filter(locale=self.locale)
             .filter(approval_status=LegalPage.ApprovalStatus.PUBLISHED)
             .order_by("policy_type", "title")
         )

@@ -65,9 +65,13 @@ def page_alternate_url(context, lang_code: str):
         except Exception:
             pass
 
-    # Fallback to language prefixed URL if available
+    # Non-page views (search, ...): same path in the other language
     if request:
-        return f"/{lang_code}/"
+        from django.urls import translate_url
+
+        url = translate_url(request.get_full_path(), lang_code)
+        if url:
+            return url
 
     return f"/{lang_code}/"
 

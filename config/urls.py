@@ -22,8 +22,6 @@ urlpatterns = [
     path("admin/", include(wagtailadmin_urls)),
     # Wagtail documents
     path("documents/", include(wagtaildocs_urls)),
-    # Site search
-    path("search/", search_views.search, name="search"),
     # Sitemap
     path("sitemap.xml", sitemap, name="sitemap"),
     # robots.txt
@@ -47,6 +45,8 @@ if settings.DEBUG:
 
 # Wagtail pages with i18n prefix support
 urlpatterns += i18n_patterns(
+    # Site search lives under the language prefix so switching language keeps you on it
+    path("search/", search_views.search, name="search"),
     path("", include(wagtail_urls)),
     prefix_default_language=False,
 )

@@ -60,3 +60,84 @@ def register_translation_admin_urls():
             name="translate_page",
         ),
     ]
+
+
+def translation_status_view(request):
+    from django.template.response import TemplateResponse
+
+    from apps.translation.reports import STATUS_LABELS, build_overview
+
+    lang = request.GET.get("lang", "")
+    status = request.GET.get("status", "")
+    summary, rows = build_overview(lang, status)
+    return TemplateResponse(
+        request,
+        "translation/admin/status_report.html",
+        {
+            "summary": summary,
+            "rows": rows,
+            "lang": lang,
+            "status": status or "attention",
+            "status_choices": list(STATUS_LABELS.items()),
+            "page_title": "Translation status",
+        },
+    )
+
+
+@hooks.register("register_admin_urls")
+def register_translation_status_url():
+    return [path("translation-status/", translation_status_view, name="translation_status")]
+
+
+@hooks.register("register_reports_menu_item")
+def register_translation_status_menu_item():
+    from wagtail.admin.menu import MenuItem
+
+    return MenuItem(
+        "Translation status",
+        reverse("translation_status"),
+        icon_name="globe",
+        order=900,
+    )
+
+
+def translation_set_status_view(request, page_id, status):
+    """POST-only: move a translation between 'draft' and 'in_review'."""
+    from django.core.exceptions import PermissionDenied
+    from django.http import Http404, HttpResponseNotAllowed
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    from apps.translation.models import TranslationRecord, TranslationWorkflowStatus
+
+    if request.method != "POST":
+        return HttpResponseNotAllowed(["POST"])
+    allowed = {
+        "in_review": TranslationWorkflowStatus.IN_REVIEW,
+        "draft": TranslationWorkflowStatus.DRAFT,
+    }
+    if status not in allowed:
+        raise Http404
+    page = get_object_or_404(Page, id=page_id)
+    if not page.permissions_for_user(request.user).can_edit():
+        raise PermissionDenied
+    record = get_object_or_404(TranslationRecord, translated_page=page)
+    record.status = allowed[status]
+    record.save(update_fields=["status"])
+    messages.success(
+        request, f"'{page.title}' marked as {record.get_status_display().lower()}."
+    )
+    nxt = request.POST.get("next", "")
+    if not url_has_allowed_host_and_scheme(nxt, {request.get_host()}):
+        nxt = reverse("translation_status")
+    return HttpResponseRedirect(nxt)
+
+
+@hooks.register("register_admin_urls")
+def register_translation_set_status_url():
+    return [
+        path(
+            "translation-status/<int:page_id>/set/<str:status>/",
+            translation_set_status_view,
+            name="translation_set_status",
+        )
+    ]

@@ -104,7 +104,7 @@
 
     <!-- Row 1: brand, search, language, staff portal -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-6">
-      <a href="/" class="flex items-center gap-3.5 group shrink-0"
+      <a href="{{ lang_prefix }}/" class="flex items-center gap-3.5 group shrink-0"
         aria-label="{{ site_settings.institution_name|default:'Nakashara' }} Home">
         {% if site_settings.logo %}
         {% image site_settings.logo height-64 as nav_logo %}
@@ -127,7 +127,7 @@
       </a>
 
       <div class="flex items-center gap-5 ml-auto">
-        <form action="/search/" method="get" class="hidden md:block relative w-64 lg:w-80" role="search">
+        <form action="{{ lang_prefix }}/search/" method="get" class="hidden md:block relative w-64 lg:w-80" role="search">
           <label for="header-search" class="sr-only">Search institutional records</label>
           <svg class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -223,7 +223,7 @@
       x-transition:leave="transition ease-in duration-150" x-transition:leave-end="opacity-0 -translate-y-2"
       class="md:hidden border-t border-base-300 bg-base-100 px-4 py-4 space-y-2 shadow-lg">
       <!-- Mobile Search -->
-      <form action="/search/" method="get" class="mb-3" role="search">
+      <form action="{{ lang_prefix }}/search/" method="get" class="mb-3" role="search">
         <label for="mobile-search" class="sr-only">Search</label>
         <input id="mobile-search" type="text" name="query" placeholder="Search…"
           class="input input-sm w-full bg-base-200 border-base-300 rounded-lg" />

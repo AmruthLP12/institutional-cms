@@ -1,7 +1,7 @@
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.shortcuts import render
 from wagtail.contrib.search_promotions.models import Query
-from wagtail.models import Page
+from wagtail.models import Locale, Page
 
 
 def search(request):
@@ -11,7 +11,7 @@ def search(request):
     # Search
     if search_query:
         # Search live, public pages, then filter by scheduled visibility
-        raw_results = list(Page.objects.live().public().search(search_query))
+        raw_results = list(Page.objects.live().public().filter(locale=Locale.get_active()).search(search_query))
         search_results = [
             r for r in raw_results if getattr(r.specific, "is_currently_visible", True)
         ]

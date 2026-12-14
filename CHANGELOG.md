@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added migration `site_settings.0009_three_themes`. Sites on a removed theme fall back to `ink-vermilion`.
 
 ### Added
+- Reports → **Translation status**: per-language counts (not translated, draft, in review, source changed, published) and a filterable list of pages needing attention, with Review/Create-draft buttons and "Mark in review" / "Back to draft" actions (POST-only, requires edit permission on the translated page).
 - `manage.py setup_languages` (also `seed_cms --languages`): creates Hindi/Kannada locales and unpublished draft translations of every page. Idempotent; never overwrites existing translations.
 - `templates/includes/icon.html`: shared outline icons (mail, pin, phone, chevron-right, clock, external); replaces 21 copy-pasted inline SVGs.
 - GitHub Actions CI (`.github/workflows/ci.yml`): ruff, theme CSS freshness, Tailwind build, pytest.
@@ -24,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Staff toolbar on public pages (Edit page, + Add child page, Admin) driven by Wagtail page permissions.
 
 ### Fixed
+- Language reset to English when browsing: navigation, footer and quick links pointed at the default-language pages; search lived outside the language prefix; the logo and search forms ignored the language; the English home and index pages could list translated items. Links now follow the active language, `/hi/search/` exists, and listings are scoped to the page's locale.
 - Languages could not be added: `wagtail.locales` was not installed, so there was no Settings → Locales screen. It is now enabled, and `LANGUAGES` offers 11 Indian languages (hi, kn, ta, te, ml, mr, bn, pa, ur, ne plus en). The language switcher shows native names and RTL flags from Django.
 - `setup_groups` now grants `wagtailadmin.access_admin` to staff groups (re-run it on existing databases).
 - Form inputs rendered without borders because DaisyUI shape tokens were undefined with themes disabled.

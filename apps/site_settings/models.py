@@ -516,7 +516,7 @@ class NavMenuItem(ClusterableModel, Orderable):
     def get_url(self) -> str:
         """Return the URL for this nav item."""
         if self.page:
-            return self.page.url
+            return self.page.localized.url
         return self.external_url or "#"
 
     class Meta:
@@ -624,7 +624,7 @@ class FooterLink(Orderable):
 
     def get_url(self) -> str:
         if self.page:
-            return self.page.url
+            return self.page.localized.url
         return self.external_url or "#"
 
     class Meta:

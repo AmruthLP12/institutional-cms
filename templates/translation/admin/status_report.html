@@ -1,0 +1,96 @@
+{% extends "wagtailadmin/base.html" %}
+{% load wagtailadmin_tags %}
+{% block titletag %}Translation status{% endblock %}
+
+{% block content %}
+  {% include "wagtailadmin/shared/header.html" with title="Translation status" icon="globe" %}
+
+  <div class="nice-padding">
+    {% if not summary %}
+      <p>Only one language is configured. Add one under <a href="{% url 'wagtaillocales:index' %}">Settings → Locales</a>,
+        then run <code>python manage.py setup_languages</code> to create draft translations.</p>
+    {% else %}
+      <table class="listing">
+        <thead>
+          <tr>
+            <th>Language</th>
+            <th>Pages</th>
+            {% for key, label, n in summary.0.counts %}<th>{{ label }}</th>{% endfor %}
+            <th>Done</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in summary %}
+            <tr>
+              <td><a href="?lang={{ s.locale.language_code }}&status=all"><b>{{ s.locale.get_display_name }}</b></a></td>
+              <td>{{ s.total }}</td>
+              {% for key, label, n in s.counts %}
+                <td>{% if n %}<a href="?lang={{ s.locale.language_code }}&status={{ key }}">{{ n }}</a>{% else %}0{% endif %}</td>
+              {% endfor %}
+              <td>{{ s.percent }}%</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <form method="get" style="margin: 1.5em 0 1em; display: flex; gap: .75em; align-items: center; flex-wrap: wrap;">
+        <label>Language
+          <select name="lang">
+            <option value="">All</option>
+            {% for s in summary %}
+              <option value="{{ s.locale.language_code }}" {% if lang == s.locale.language_code %}selected{% endif %}>{{ s.locale.get_display_name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Show
+          <select name="status">
+            <option value="attention" {% if status == "attention" %}selected{% endif %}>Needs attention</option>
+            <option value="all" {% if status == "all" %}selected{% endif %}>Everything</option>
+            {% for key, label in status_choices %}
+              <option value="{{ key }}" {% if status == key %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="submit" class="button button-small">Filter</button>
+      </form>
+
+      <table class="listing">
+        <thead>
+          <tr><th>Source page</th><th>Language</th><th>Translation</th><th>Status</th><th>Provider</th><th>Last translated</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td><a href="{% url 'wagtailadmin_pages:edit' r.source.id %}">{{ r.source.title }}</a></td>
+              <td>{{ r.locale.language_code|upper }}</td>
+              <td>{% if r.translated %}{{ r.translated.title }}{% else %}—{% endif %}</td>
+              <td><span class="status-tag {% if r.state == 'published' %}primary{% endif %}">{{ r.label }}</span></td>
+              <td>{{ r.provider|default:"—" }}</td>
+              <td>{% if r.when %}{{ r.when|date:"d M Y H:i" }}{% else %}—{% endif %}</td>
+              <td>
+                {% if r.translated %}
+                  <a class="button button-small button-secondary" href="{% url 'wagtailadmin_pages:edit' r.translated.id %}">Review &amp; edit</a>
+                  {% if r.state == 'draft' %}
+                    <form method="post" style="display:inline" action="{% url 'translation_set_status' r.translated.id 'in_review' %}">
+                      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                      <button type="submit" class="button button-small button-secondary">Mark in review</button>
+                    </form>
+                  {% elif r.state == 'in_review' %}
+                    <form method="post" style="display:inline" action="{% url 'translation_set_status' r.translated.id 'draft' %}">
+                      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                      <button type="submit" class="button button-small button-secondary">Back to draft</button>
+                    </form>
+                  {% endif %}
+                {% else %}
+                  <a class="button button-small" href="{% url 'translate_page' r.source.id r.locale.language_code %}">Create draft</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7">Nothing to show for this filter. 🎉</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -55,7 +55,7 @@ class QuickLinkItem(Orderable):
 
     def get_url(self) -> str:
         if self.link_page:
-            return self.link_page.url
+            return self.link_page.localized.url
         return self.link_url or "#"
 
 
@@ -245,6 +245,7 @@ class HomePage(BasePage):
                 NewsPage.objects.live()
                 .public()
                 .visible()
+                .filter(locale=self.locale)
                 .order_by("-publication_date")
                 .select_related("featured_image")
                 .prefetch_related("categories")[:3]
@@ -260,6 +261,7 @@ class HomePage(BasePage):
                 EventPage.objects.live()
                 .public()
                 .visible()
+                .filter(locale=self.locale)
                 .filter(start_datetime__gte=now)
                 .order_by("start_datetime")
                 .select_related("event_image")[:3]
@@ -275,6 +277,7 @@ class HomePage(BasePage):
                 AnnouncementPage.objects.live()
                 .public()
                 .visible()
+                .filter(locale=self.locale)
                 .order_by("-first_published_at")[:5]
             )
         except Exception:
@@ -288,6 +291,7 @@ class HomePage(BasePage):
                 NoticePage.objects.live()
                 .public()
                 .visible()
+                .filter(locale=self.locale)
                 .order_by("-first_published_at")[:3]
             )
         except Exception:
