@@ -774,3 +774,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* HTMX loading indicators take no space until a request is in flight */
+.htmx-indicator { display: none; }
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator { display: flex; }
