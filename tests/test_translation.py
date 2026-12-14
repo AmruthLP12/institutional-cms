@@ -274,3 +274,19 @@ class TestLanguageStaysSelected:
         ctx = {"request": None, "lang_prefix": "/hi", "LANGUAGE_CODE": "hi"}
         assert localized_path(ctx, "/nowhere/") == "/nowhere/"
         assert localized_path(ctx, "/") == "/hi/"
+
+
+@pytest.mark.django_db
+def test_fixed_template_links_point_at_seeded_pages(client):
+    """Every hardcoded path in the templates must exist after seeding (no dead /legal/ style links)."""
+    import re
+    from pathlib import Path
+
+    from django.core.management import call_command
+
+    call_command("seed_cms", demo=True, legal=True, navigation=True)
+    paths = set()
+    for f in Path("templates").rglob("*.html"):
+        paths |= set(re.findall(r"localized_path '(/[^']+)'", f.read_text(encoding="utf-8")))
+    missing = [p for p in sorted(paths) if client.get(p, follow=True).status_code != 200]
+    assert not missing, f"dead hardcoded links: {missing}"

@@ -110,7 +110,7 @@
           {% if page.contact_email %} Email: <a href="mailto:{{ page.contact_email }}" class="text-primary underline">{{ page.contact_email }}</a>{% endif %}
           {% if page.contact_phone %} &bull; Phone: {{ page.contact_phone }}{% endif %}
         </div>
-        <a href="{% localized_path '/legal/' %}" class="text-primary font-semibold hover:underline">&larr; Back to all policies</a>
+        <a href="{{ page.get_parent.localized.url }}" class="text-primary font-semibold hover:underline">&larr; Back to all policies</a>
       </footer>
     {% endif %}
   </article>
