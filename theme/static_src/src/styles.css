@@ -64,6 +64,8 @@
   color: var(--color-text-main);
 }
 
+[x-cloak] { display: none !important; }
+
 @layer base {
   body { font-family: var(--font-sans); }
   h1, h2, h3, h4 {
@@ -501,26 +503,6 @@
   button.badge-outline.badge-secondary:hover {
     background-color: var(--color-badge-secondary-bg) !important;
     color: var(--color-badge-secondary-text) !important;
-  }
-
-  /* --- Hero & Carousel Scrims ---------------------------------------------- */
-  .hero-carousel-scrim {
-    background: linear-gradient(
-      to right,
-      color-mix(in srgb, var(--color-header-utility-bg) 96%, transparent) 0%,
-      color-mix(in srgb, var(--color-header-utility-bg) 88%, transparent) 45%,
-      color-mix(in srgb, var(--color-header-utility-bg) 65%, transparent) 75%,
-      color-mix(in srgb, var(--color-header-utility-bg) 40%, transparent) 100%
-    );
-  }
-
-  .hero-carousel-scrim-vertical {
-    background: linear-gradient(
-      to top,
-      color-mix(in srgb, var(--color-header-utility-bg) 96%, transparent) 0%,
-      color-mix(in srgb, var(--color-header-utility-bg) 50%, transparent) 40%,
-      transparent 75%
-    );
   }
 
   /* --- Form Inputs -------------------------------------------------------- */
