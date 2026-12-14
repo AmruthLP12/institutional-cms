@@ -32,17 +32,18 @@ urlpatterns = [
         TemplateView.as_view(template_name="robots.txt", content_type="text/plain"),
         name="robots_txt",
     ),
-    # Preview routes for custom 404 & 500 error templates
-    path("test-404/", custom_404, name="test_404"),
-    path("test-500/", custom_500, name="test_500"),
 ]
 
 
-# Development-only additions (media files)
+# Development-only additions (media files, error page previews)
 if settings.DEBUG:
     from django.conf.urls.static import static
 
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += [
+        path("test-404/", custom_404, name="test_404"),
+        path("test-500/", custom_500, name="test_500"),
+    ]
 
 # Wagtail pages with i18n prefix support
 urlpatterns += i18n_patterns(

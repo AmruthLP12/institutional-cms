@@ -104,12 +104,24 @@ class TestHtmxAndTheme:
             assert link.get_url().startswith("/")
 
     def test_custom_404_and_500_routes(self, client: Client, seeded_site):
-        resp_404 = client.get("/test-404/")
+        resp_404 = client.get("/no-such-page-here/")
         assert resp_404.status_code == 404
         assert b"Page Not Found" in resp_404.content
         assert b"404" in resp_404.content
 
-        resp_500 = client.get("/test-500/")
+        from django.test import RequestFactory
+
+        from apps.core.views import custom_500
+
+        resp_500 = custom_500(RequestFactory().get("/"))
         assert resp_500.status_code == 500
         assert b"Internal Server Error" in resp_500.content
         assert b"500" in resp_500.content
+
+    def test_error_preview_routes_are_debug_only(self):
+        # Test runs use DEBUG=False, so the preview routes must not be registered.
+        from django.urls import NoReverseMatch, reverse
+
+        for name in ("test_404", "test_500"):
+            with pytest.raises(NoReverseMatch):
+                reverse(name)
