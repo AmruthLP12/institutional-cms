@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load wagtailcore_tags %}
+{% load wagtailcore_tags translation_tags %}
 
 {% block content %}
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -110,7 +110,7 @@
           {% if page.contact_email %} Email: <a href="mailto:{{ page.contact_email }}" class="text-primary underline">{{ page.contact_email }}</a>{% endif %}
           {% if page.contact_phone %} &bull; Phone: {{ page.contact_phone }}{% endif %}
         </div>
-        <a href="/legal/" class="text-primary font-semibold hover:underline">&larr; Back to all policies</a>
+        <a href="{% localized_path '/legal/' %}" class="text-primary font-semibold hover:underline">&larr; Back to all policies</a>
       </footer>
     {% endif %}
   </article>

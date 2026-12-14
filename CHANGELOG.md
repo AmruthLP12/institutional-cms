@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Staff toolbar on public pages (Edit page, + Add child page, Admin) driven by Wagtail page permissions.
 
 ### Fixed
-- Language reset to English when browsing: navigation, footer and quick links pointed at the default-language pages; search lived outside the language prefix; the logo and search forms ignored the language; the English home and index pages could list translated items. Links now follow the active language, `/hi/search/` exists, and listings are scoped to the page's locale.
+- Language reset to English when browsing: navigation, footer and quick links pointed at the default-language pages; search lived outside the language prefix; the logo and search forms ignored the language; the English home and index pages could list translated items. Links now follow the active language (including fixed links such as the hero "About" button, via the `localized_path` tag), `/hi/search/` exists, and listings are scoped to the page's locale.
 - Languages could not be added: `wagtail.locales` was not installed, so there was no Settings → Locales screen. It is now enabled, and `LANGUAGES` offers 11 Indian languages (hi, kn, ta, te, ml, mr, bn, pa, ur, ne plus en). The language switcher shows native names and RTL flags from Django.
 - `setup_groups` now grants `wagtailadmin.access_admin` to staff groups (re-run it on existing databases).
 - Form inputs rendered without borders because DaisyUI shape tokens were undefined with themes disabled.

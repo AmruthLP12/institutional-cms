@@ -255,3 +255,22 @@ class TestLanguageStaysSelected:
         self._publish_hindi(home_page)
         html = client.get("/hi/search/?query=x").content.decode()
         assert 'href="/search/?query=x"' in html  # back to English, same page
+
+    def test_hero_about_link_follows_language(self, client, home_page):
+        from apps.content.models import StandardPage
+
+        about = StandardPage(title="About", slug="about")
+        home_page.add_child(instance=about)
+        about.save_revision().publish()
+        self._publish_hindi(home_page)
+        hi_about = about.get_translation(Locale.objects.get(language_code="hi"))
+
+        assert f'href="{hi_about.url}"' in client.get("/hi/").content.decode()
+        assert 'href="/about/"' in client.get("/").content.decode()
+
+    def test_localized_path_falls_back_to_plain_path(self, home_page):
+        from apps.translation.templatetags.translation_tags import localized_path
+
+        ctx = {"request": None, "lang_prefix": "/hi", "LANGUAGE_CODE": "hi"}
+        assert localized_path(ctx, "/nowhere/") == "/nowhere/"
+        assert localized_path(ctx, "/") == "/hi/"

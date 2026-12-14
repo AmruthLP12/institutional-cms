@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load wagtailcore_tags %}
+{% load wagtailcore_tags translation_tags %}
 
 {% block content %}
 <div class="max-w-4xl mx-auto px-4 py-10">
@@ -34,7 +34,7 @@
 
     <div class="pt-6 border-t border-base-300 flex flex-col sm:flex-row justify-between gap-2 text-xs text-base-content/70">
       <span>Issuing Department: <strong class="text-base-content">{{ page.department|default:"Institutional Registrar" }}</strong></span>
-      <a href="/documents/" class="text-primary font-semibold hover:underline">&larr; Back to all documents</a>
+      <a href="{% localized_path '/documents/' %}" class="text-primary font-semibold hover:underline">&larr; Back to all documents</a>
     </div>
   </article>
 </div>

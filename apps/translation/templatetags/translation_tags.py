@@ -103,3 +103,38 @@ def get_hreflang_tags(context):
         pass
 
     return tags
+
+
+@register.simple_tag(takes_context=True)
+def localized_path(context, path: str) -> str:
+    """
+    Turn a hardcoded default-language path ("/about/") into the URL of that page in the
+    active language, so fixed links do not drop visitors back to the default language.
+    Falls back to the path itself when the page is not found or has no live translation.
+    """
+    request = context.get("request")
+    if path == "/":
+        return f"{context.get('lang_prefix', '')}/"
+    cache = getattr(request, "_localized_paths", None)
+    if cache is None and request is not None:
+        cache = request._localized_paths = {}
+    key = (path, context.get("LANGUAGE_CODE"))
+    if cache is not None and key in cache:
+        return cache[key]
+
+    url = path
+    try:
+        from wagtail.models import Site
+
+        page = Site.find_for_request(request).root_page
+        for slug in path.strip("/").split("/"):
+            page = page.get_children().filter(slug=slug).first()
+            if page is None:
+                break
+        else:
+            url = page.localized.url or path
+    except Exception:
+        pass
+    if cache is not None:
+        cache[key] = url
+    return url

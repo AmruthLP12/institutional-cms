@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load wagtailcore_tags %}
+{% load wagtailcore_tags translation_tags %}
 
 {% block content %}
 <div class="max-w-4xl mx-auto px-4 py-10">
@@ -45,7 +45,7 @@
           Download Preprint / Paper PDF
         </a>
       {% endif %}
-      <a href="/publications/" class="text-xs font-semibold text-primary hover:underline ml-auto">&larr; Back to Publications</a>
+      <a href="{% localized_path '/publications/' %}" class="text-xs font-semibold text-primary hover:underline ml-auto">&larr; Back to Publications</a>
     </div>
   </article>
 </div>

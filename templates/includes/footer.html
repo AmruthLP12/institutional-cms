@@ -1,5 +1,5 @@
 {# Reusable Institutional Footer Partial #}
-{% load wagtailimages_tags %}
+{% load wagtailimages_tags translation_tags %}
 {% with s=settings|default:site_settings|default:institution_settings %}
 <footer class="institutional-footer mt-20 border-t-4 border-accent bg-footer-bg text-footer-text" aria-label="Institutional Footer">
 
@@ -110,36 +110,36 @@
         <div>
           <h3 class="text-xs font-bold uppercase tracking-widest text-accent mb-4 font-serif border-b border-white/10 pb-2">Institution</h3>
           <ul class="space-y-2.5 text-sm opacity-80">
-            <li><a href="/about/" class="hover:text-accent transition-colors">About</a></li>
-            <li><a href="/departments/" class="hover:text-accent transition-colors">Departments</a></li>
-            <li><a href="/people/" class="hover:text-accent transition-colors">Faculty &amp; Staff</a></li>
-            <li><a href="/research/" class="hover:text-accent transition-colors">Research</a></li>
+            <li><a href="{% localized_path '/about/' %}" class="hover:text-accent transition-colors">About</a></li>
+            <li><a href="{% localized_path '/departments/' %}" class="hover:text-accent transition-colors">Departments</a></li>
+            <li><a href="{% localized_path '/people/' %}" class="hover:text-accent transition-colors">Faculty &amp; Staff</a></li>
+            <li><a href="{% localized_path '/research/' %}" class="hover:text-accent transition-colors">Research</a></li>
           </ul>
         </div>
         <div>
           <h3 class="text-xs font-bold uppercase tracking-widest text-accent mb-4 font-serif border-b border-white/10 pb-2">Public Notices</h3>
           <ul class="space-y-2.5 text-sm opacity-80">
-            <li><a href="/announcements/" class="hover:text-accent transition-colors">Announcements</a></li>
-            <li><a href="/tenders/" class="hover:text-accent transition-colors">Tenders</a></li>
-            <li><a href="/careers/" class="hover:text-accent transition-colors">Careers</a></li>
-            <li><a href="/events/" class="hover:text-accent transition-colors">Events</a></li>
+            <li><a href="{% localized_path '/announcements/' %}" class="hover:text-accent transition-colors">Announcements</a></li>
+            <li><a href="{% localized_path '/tenders/' %}" class="hover:text-accent transition-colors">Tenders</a></li>
+            <li><a href="{% localized_path '/careers/' %}" class="hover:text-accent transition-colors">Careers</a></li>
+            <li><a href="{% localized_path '/events/' %}" class="hover:text-accent transition-colors">Events</a></li>
           </ul>
         </div>
         <div>
           <h3 class="text-xs font-bold uppercase tracking-widest text-accent mb-4 font-serif border-b border-white/10 pb-2">Legal</h3>
           <ul class="space-y-2.5 text-sm opacity-80">
-            <li><a href="/legal/" class="hover:text-accent transition-colors">Policies</a></li>
-            <li><a href="/legal/privacy-policy/" class="hover:text-accent transition-colors">Privacy Policy</a></li>
-            <li><a href="/legal/terms-of-use/" class="hover:text-accent transition-colors">Terms of Use</a></li>
-            <li><a href="/legal/accessibility-statement/" class="hover:text-accent transition-colors">Accessibility</a></li>
+            <li><a href="{% localized_path '/legal/' %}" class="hover:text-accent transition-colors">Policies</a></li>
+            <li><a href="{% localized_path '/legal/privacy-policy/' %}" class="hover:text-accent transition-colors">Privacy Policy</a></li>
+            <li><a href="{% localized_path '/legal/terms-of-use/' %}" class="hover:text-accent transition-colors">Terms of Use</a></li>
+            <li><a href="{% localized_path '/legal/accessibility-statement/' %}" class="hover:text-accent transition-colors">Accessibility</a></li>
           </ul>
         </div>
         <div>
           <h3 class="text-xs font-bold uppercase tracking-widest text-accent mb-4 font-serif border-b border-white/10 pb-2">Quick Links</h3>
           <ul class="space-y-2.5 text-sm opacity-80">
-            <li><a href="/news/" class="hover:text-accent transition-colors">News</a></li>
-            <li><a href="/documents/" class="hover:text-accent transition-colors">Documents</a></li>
-            <li><a href="/contact/" class="hover:text-accent transition-colors">Contact</a></li>
+            <li><a href="{% localized_path '/news/' %}" class="hover:text-accent transition-colors">News</a></li>
+            <li><a href="{% localized_path '/documents/' %}" class="hover:text-accent transition-colors">Documents</a></li>
+            <li><a href="{% localized_path '/contact/' %}" class="hover:text-accent transition-colors">Contact</a></li>
             <li><a href="{{ lang_prefix }}/search/" class="hover:text-accent transition-colors">Search</a></li>
           </ul>
         </div>
@@ -155,7 +155,7 @@
         {% if s.footer_copyright_text %}&bull; {{ s.footer_copyright_text }}{% endif %}
       </div>
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="/contact/" class="hover:text-accent transition-colors">Grievance &amp; Feedback</a>
+        <a href="{% localized_path '/contact/' %}" class="hover:text-accent transition-colors">Grievance &amp; Feedback</a>
         <span class="opacity-40" aria-hidden="true">&bull;</span>
         <a href="/sitemap.xml" class="hover:text-accent transition-colors">Sitemap</a>
         <span class="opacity-40" aria-hidden="true">&bull;</span>
