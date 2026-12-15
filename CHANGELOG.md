@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased] - 2026-12-15
 
 ### Added
-- Accessibility menu (Aa) in the header: visitors can raise/lower text size (80–150%) and switch font (default, easy-to-read Verdana, serif); choice is remembered. Turn it on/off in Settings → Site settings → Website Design & Accessibility.
+- Accessibility menu (Aa) in the header: visitors can raise/lower text size (80–150%) and switch font (default, easy-to-read Verdana, serif), and turn on a high-contrast mode (black on white, solid borders, underlined links); choice is remembered. Turn it on/off in Settings → Site settings → Website Design & Accessibility.
 
 ### Fixed
 - Language switcher listed only registered languages, so English was missing on translated pages; the default language is now always offered.

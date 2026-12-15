@@ -797,3 +797,23 @@
 /* utility classes inline the font stack, so override the elements/classes directly */
 html[data-font="readable"] :is(body, h1, h2, h3, h4, h5, h6, .font-sans, .font-serif) { font-family: Verdana, Tahoma, "Segoe UI", Arial, sans-serif; }
 html[data-font="serif"] :is(body, h1, h2, h3, h4, h5, h6, .font-sans, .font-serif) { font-family: Georgia, Cambria, "Times New Roman", serif; }
+
+/* High-contrast mode (accessibility menu): black on white, solid borders, underlined links.
+   Overrides the colour tokens, so every theme (including dark) is covered. */
+html[data-contrast="high"] {
+  color-scheme: light;
+  --color-primary: #000; --color-primary-hover: #000; --color-primary-fg: #fff; --color-primary-content: #fff;
+  --color-secondary: #000; --color-secondary-hover: #000; --color-secondary-fg: #fff; --color-secondary-content: #fff;
+  --color-accent: #8A0000; --color-accent-hover: #5C0000; --color-accent-fg: #fff; --color-accent-content: #fff;
+  --color-page-bg: #fff; --color-surface: #fff; --color-surface-secondary: #fff;
+  --color-nav-band: #000; --color-nav-band-fg: #fff;
+  --color-text-main: #000; --color-text-secondary: #000; --color-text-muted: #1a1a1a; --color-text-heading: #000;
+  --color-link: #0000B8; --color-link-hover: #000;
+  --color-border-default: #000; --color-border-strong: #000;
+  --color-hover-bg: #e6e6e6; --color-selected-bg: #d0d0d0; --color-focus-ring: #000;
+  --color-inverse: #000; --color-inverse-text: #fff;
+  --color-success: #004d00; --color-warning: #5c2e00; --color-error: #8A0000; --color-info: #00007a;
+  --color-on-feedback: #fff;
+}
+html[data-contrast="high"] main a:not(.btn) { text-decoration: underline; }
+html[data-contrast="high"] :focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
