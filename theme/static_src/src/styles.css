@@ -814,6 +814,26 @@ html[data-contrast="high"] {
   --color-inverse: #000; --color-inverse-text: #fff;
   --color-success: #004d00; --color-warning: #5c2e00; --color-error: #8A0000; --color-info: #00007a;
   --color-on-feedback: #fff;
+  --color-base-100: #fff; --color-base-200: #fff; --color-base-300: #000; --color-base-content: #000;
 }
+/* Tinted/translucent text and washed-out surfaces become solid */
+html[data-contrast="high"] [class*="text-base-content/"] { color: #000; }
+html[data-contrast="high"] :is(.opacity-70, .opacity-75, .opacity-80, .opacity-90) { opacity: 1; }
+html[data-contrast="high"] :is([class*="bg-base-200/"], [class*="bg-surface-secondary/"]) { background-color: #fff; }
 html[data-contrast="high"] main a:not(.btn) { text-decoration: underline; }
 html[data-contrast="high"] :focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
+/* Dark hero/utility areas: black with white accents (dark red on black is unreadable) */
+html[data-contrast="high"] .bg-header-utility-bg { background-color: #000; }
+html[data-contrast="high"] .bg-header-utility-bg .text-accent { color: #fff; }
+html[data-contrast="high"] .bg-header-utility-bg .bg-accent { background-color: #fff; color: #000; border-color: #fff; }
+html[data-contrast="high"] .bg-header-utility-bg .border-accent,
+html[data-contrast="high"] .bg-header-utility-bg.border-accent { border-color: #fff; }
+html[data-contrast="high"] .bg-header-utility-bg [class*="decoration-accent"] { text-decoration-color: #fff; }
+/* Same for the nav band and footer: no dark red on black */
+html[data-contrast="high"] :is(.bg-nav-band, .bg-inverse, footer) :is(.text-accent, [class*="hover:text-accent"]:hover) { color: #fff; }
+html[data-contrast="high"] :is(.bg-nav-band, .bg-inverse, footer) :is(.border-accent, [class*="border-b-accent"], [aria-current]) { border-color: #fff; }
+html[data-contrast="high"] :is(.bg-nav-band, .bg-inverse, footer) .bg-accent { background-color: #fff; }
+html[data-contrast="high"] .institutional-footer { background-color: #000; color: #fff; border-color: #fff; }
+html[data-contrast="high"] .institutional-footer * { opacity: 1; }
+html[data-contrast="high"] .institutional-footer :is(a, p, li, span, div) { color: #fff; }
+html[data-contrast="high"] .institutional-footer a { text-decoration: underline; }
