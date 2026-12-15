@@ -38,6 +38,11 @@ class SiteSettings(BaseSiteSetting):
     Global site and institutional configuration editable via Wagtail admin Settings panel.
     """
 
+    show_accessibility_menu = models.BooleanField(
+        default=True,
+        help_text="Show the text size and font menu (Aa) in the site header.",
+    )
+
     # Identity
     institution_name = models.CharField(
         max_length=200,
@@ -305,8 +310,9 @@ class SiteSettings(BaseSiteSetting):
         MultiFieldPanel(
             [
                 FieldPanel("theme", widget=ThemeRadioSelect),
+                FieldPanel("show_accessibility_menu"),
             ],
-            heading="Website Design Theme",
+            heading="Website Design & Accessibility",
             help_text="Select one of the three accessible institutional themes (two light, one dark). Changes apply immediately to all public pages upon saving.",
         ),
     ]

@@ -335,3 +335,16 @@ def test_bare_br_is_fixed_so_contact_editor_opens(client, admin_user, home_page)
     page.save()
     client.force_login(admin_user)
     assert client.get(f"/admin/pages/{page.id}/edit/").status_code == 200
+
+
+@pytest.mark.django_db
+def test_accessibility_menu_follows_site_setting(client, home_page):
+    from wagtail.models import Site
+
+    from apps.site_settings.models import SiteSettings
+
+    settings_obj = SiteSettings.for_site(Site.objects.get(is_default_site=True))
+    assert 'aria-label="Text size and font"' in client.get("/").content.decode()
+    settings_obj.show_accessibility_menu = False
+    settings_obj.save()
+    assert 'aria-label="Text size and font"' not in client.get("/").content.decode()

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased] - 2026-12-15
+
+### Added
+- Accessibility menu (Aa) in the header: visitors can raise/lower text size (80–150%) and switch font (default, easy-to-read Verdana, serif); choice is remembered. Turn it on/off in Settings → Site settings → Website Design & Accessibility.
+
+### Fixed
+- Language switcher listed only registered languages, so English was missing on translated pages; the default language is now always offered.
+- Contact page editor crashed (`Unmatched tags: expected br, got p`) on bare `<br>` in rich text. Migration `content.0003_fix_contact_br` repairs the page and its revisions, and pages now normalise `<br>` to `<br/>` on save.
+- Footer description no longer raises a 500 when site settings fail to load (e.g. a pending migration). Run `manage.py migrate` for `site_settings.0010_accessibility_menu`.
+
+---
+
 ## [Unreleased] - 2026-12-14
 
 ### Changed

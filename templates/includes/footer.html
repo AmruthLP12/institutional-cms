@@ -32,7 +32,7 @@
 
       <!-- Tagline / Description -->
       <p class="text-xs opacity-75 max-w-sm leading-relaxed">
-        {{ s.footer_description|default:s.tagline|default:"Dedicated to the advancement of science, technology, public knowledge, and high-impact scholarship." }}
+        {% if s.footer_description %}{{ s.footer_description }}{% elif s.tagline %}{{ s.tagline }}{% else %}Dedicated to the advancement of science, technology, public knowledge, and high-impact scholarship.{% endif %}
       </p>
 
       <!-- Institutional Address -->
